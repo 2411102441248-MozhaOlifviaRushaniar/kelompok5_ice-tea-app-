@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register</title>
+
+  <!-- FONT POPPINS -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+
+  <!-- FONT AWESOME -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <div class="top-shape"></div>
+
+  <h1>Create Account</h1>
+  <p class="subtitle">
+    Already have an account? <span onclick="goLogin()">sign in</span>
+  </p>
+
+  <!-- NAME -->
+  <div class="input-box">
+    <i class="fa-solid fa-user"></i>
+    <input type="text" id="name" placeholder="Name">
+  </div>
+
+  <!-- EMAIL -->
+  <div class="input-box">
+    <i class="fa-solid fa-envelope"></i>
+    <input type="text" id="email" placeholder="Email / Phone">
+  </div>
+
+  <!-- PASSWORD -->
+  <div class="input-box">
+    <i class="fa-solid fa-lock"></i>
+    <input type="password" id="password" placeholder="Password">
+  </div>
+
+  <button class="login-btn" onclick="register()">Sign up</button>
+
+</div>
+
+<script>
+function register() {
+  let name = document.getElementById("name").value;
+  let email = document.getElementById("email").value;
+  let password = document.getElementById("password").value;
+
+  if(name === "" || email === "" || password === "") {
+    alert("Semua field wajib diisi!");
+    return;
+  }
+
+  // simpan ke localStorage
+  localStorage.setItem("email", email);
+  localStorage.setItem("password", password);
+
+  alert("Registrasi berhasil!");
+  window.location.href = "login.html";
+}
+
+function goLogin() {
+  window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

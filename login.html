@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+
+  <!-- FONT POPPINS -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+
+  <!-- FONT AWESOME -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <div class="top-shape"></div>
+
+  <h1>Login</h1>
+  <p class="subtitle">
+    Don't have an account? 
+    <span onclick="goRegister()">sign up</span>
+  </p>
+
+  <!-- USERNAME -->
+  <div class="input-box">
+    <i class="fa-solid fa-user"></i>
+    <input type="text" id="username" placeholder="Username">
+  </div>
+
+  <!-- PASSWORD -->
+  <div class="input-box">
+    <i class="fa-solid fa-lock"></i>
+    <input type="password" id="password" placeholder="Password">
+  </div>
+
+  <p class="forgot">Forgot Password?</p>
+
+  <!-- BUTTON -->
+  <button class="login-btn" onclick="login()">Login</button>
+
+</div>
+
+<script>
+function goRegister() {
+  window.location.href = "register.html";
+}
+
+function login() {
+  let username = document.getElementById("username").value;
+  let password = document.getElementById("password").value;
+
+  if (username === "" || password === "") {
+    alert("Harap isi semua field!");
+    return;
+  }
+
+  let savedUser = localStorage.getItem("username");
+  let savedPass = localStorage.getItem("password");
+
+  if (username === savedUser && password === savedPass) {
+    alert("Login berhasil!");
+    window.location.href = "home.html";
+  } else {
+    alert("Username atau password salah!");
+  }
+}
+</script>
+
+</body>
+</html>
